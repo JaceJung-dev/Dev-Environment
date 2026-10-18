@@ -44,6 +44,11 @@ open = [
 	{ run = 'start "" %s1',    desc = "Open", for = "windows", orphan = true },
 	{ run = "termux-open %s1", desc = "Open", for = "android" },
 ]
+browser = [
+	{ run = "open %s",                    desc = "Open in browser", for = "macos" },
+	{ run = 'open -a "Google Chrome" %s', desc = "Open in Chrome",  for = "macos" },
+	{ run = "xdg-open %s1",               desc = "Open in browser", for = "linux", orphan = true },
+]
 reveal = [
 	{ run = "xdg-open %d1",         desc = "Reveal", for = "linux" },
 	{ run = "open -R %s1",          desc = "Reveal", for = "macos" },
@@ -63,13 +68,16 @@ download = [
 rules = [
 	# Folder
 	{ url = "*/", use = [ "edit", "open", "reveal" ] },
+	# HTML
+	{ url = "*.{html,htm,xhtml}", use = [ "edit", "browser", "reveal" ] },
 	# Text
-	{ mime = "text/html", use = [ "edit", "open", "reveal" ] },
 	{ mime = "text/*", use = [ "edit", "reveal" ] },
 	# Image
 	{ mime = "image/*", use = [ "open", "reveal" ] },
 	# Media
 	{ mime = "{audio,video}/*", use = [ "play", "reveal" ] },
+	# Office
+	{ url = "*.{pptx,ppt,docx,doc,xlsx,xls,odp,odt,ods}", use = [ "open", "reveal" ] },
 	# Archive
 	{ mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", use = [ "extract", "reveal" ] },
 	# JSON
