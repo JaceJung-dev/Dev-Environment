@@ -151,11 +151,6 @@ export PKG_CONFIG_PATH="/opt/homebrew/opt/tcl-tk/lib/pkgconfig"
 export TCL_LIBRARY="/opt/homebrew/opt/tcl-tk/lib/tcl8.6"
 export TK_LIBRARY="/opt/homebrew/opt/tcl-tk/lib/tk8.6"
 
-# NVM
-export NVM_DIR="$HOME/.nvm"
-[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"
-[ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
-
 # bun
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
@@ -326,6 +321,13 @@ export BAT_THEME="Catppuccin Macchiato"
 
 # ~/.local/bin (Antigravity CLI, cua-driver-rs 등 설치 경로)
 export PATH="$HOME/.local/bin:$PATH"
+
+# NVM - ~/.local/bin 뒤에 로드해야 그곳의 node 보다 nvm default 가 우선한다
+export NVM_DIR="$HOME/.nvm"
+[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"
+[ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
+# tmux pane 처럼 PATH 를 물려받은 셸에서는 nvm 이 기존 위치만 교체하므로 맨 앞으로 올린다
+[[ -n $NVM_BIN ]] && path=($NVM_BIN $path)
 
 # Add Golang
 (( $+commands[go] )) && export PATH="$PATH:$(go env GOPATH)/bin"
