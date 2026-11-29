@@ -317,8 +317,6 @@ _fzf_comprun() {
 # Bat (better cat)
 export BAT_THEME="Catppuccin Macchiato"
 
-
-
 # ~/.local/bin (Antigravity CLI, cua-driver-rs 등 설치 경로)
 export PATH="$HOME/.local/bin:$PATH"
 
